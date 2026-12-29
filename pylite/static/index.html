@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyLite</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="vendor/codemirror/codemirror.css">
+<link rel="stylesheet" href="vendor/codemirror/show-hint.css">
+<link rel="stylesheet" href="vendor/xterm/xterm.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="PyLite" width="28" height="28">
+  <button id="run" class="primary" disabled>Run</button>
+  <button id="stop" hidden>Stop</button>
+  <button id="save" disabled>Save</button>
+  <span class="grow"></span>
+  <button id="smaller" aria-label="Smaller text" title="Smaller text">A&minus;</button>
+  <button id="bigger" aria-label="Bigger text" title="Bigger text">A+</button>
+  <button id="theme">Light</button>
+</header>
+<div id="offline" role="alert" hidden>PyLite isn't running. Start it again and use the new page it opens. Unsaved work is still here, so copy it first.</div>
+<main>
+  <nav aria-label="Files">
+    <div class="folder">
+      <strong id="folder-name"></strong>
+      <button id="open-folder">Change</button>
+    </div>
+    <button id="new-file">New file</button>
+    <div id="tree"></div>
+  </nav>
+  <section id="work">
+    <div id="tabs" role="tablist" aria-label="Open files"></div>
+    <div id="editor"><p id="empty">Pick a file on the left, or make a new one.</p></div>
+    <div id="hint" role="status"></div>
+    <div id="splitter" role="separator" aria-orientation="horizontal" aria-label="Resize output" tabindex="0"></div>
+    <div id="panel">
+      <div class="panel-bar">
+        <div role="tablist" aria-label="Output and terminal">
+          <button role="tab" id="tab-run" aria-controls="term-run" aria-selected="true">Output</button>
+          <button role="tab" id="tab-shell" aria-controls="term-shell" aria-selected="false">Terminal</button>
+        </div>
+        <span id="status" role="status">Press Run to start your program.</span>
+      </div>
+      <div id="error" role="alert" hidden>
+        <div><strong id="error-title"></strong><p id="error-help"></p></div>
+        <button id="error-go">Show line</button>
+      </div>
+      <div class="term" id="term-run" role="tabpanel" aria-labelledby="tab-run"></div>
+      <div class="term" id="term-shell" role="tabpanel" aria-labelledby="tab-shell" hidden></div>
+    </div>
+  </section>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <form method="dialog">
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-text"></p>
+    <input id="dialog-input" aria-labelledby="dialog-title" autocomplete="off" spellcheck="false">
+    <div id="dialog-list"></div>
+    <p id="dialog-problem" role="alert"></p>
+    <div id="dialog-buttons"></div>
+  </form>
+</dialog>
+<script src="vendor/codemirror/codemirror.js"></script>
+<script src="vendor/codemirror/python.js"></script>
+<script src="vendor/codemirror/closebrackets.js"></script>
+<script src="vendor/codemirror/matchbrackets.js"></script>
+<script src="vendor/codemirror/comment.js"></script>
+<script src="vendor/codemirror/show-hint.js"></script>
+<script src="vendor/codemirror/active-line.js"></script>
+<script src="vendor/xterm/xterm.js"></script>
+<script src="vendor/xterm/addon-fit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>PyLite</title>
+  <path fill="#0e6ca6" d="M0 0H64V64H0Z"/>
+  <path fill="#fff" fill-rule="evenodd" d="M12 8H36A16 16 0 0 1 36 40H24V56H12ZM24 16V32L38 24Z"/>
+  <path fill="#ffd05c" d="M28 48H52V56H28Z"/>
+</svg>
