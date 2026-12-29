@@ -1,0 +1,24 @@
+name: Windows exe
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python tests/test_pylite.py
+      - run: python windows/build.py
+      - name: First start
+        run: python windows/check.py dist/PyLite.exe
+      - name: Second start
+        run: python windows/check.py dist/PyLite.exe
+      - uses: actions/upload-artifact@v7
+        with:
+          name: PyLite
+          path: dist/PyLite.exe
+          if-no-files-found: error
